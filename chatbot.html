@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Farm Assistant Chatbot</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  body { font-family: Arial, sans-serif; background:#f2f2f2; margin:0; padding:0; }
+  header { background:#2e7d32; color:white; padding:15px; text-align:center; }
+  header nav a { color:white; margin:0 10px; text-decoration:none; font-weight:bold; }
+  main { display:flex; justify-content:center; padding:20px; }
+  .chat-container { width:350px; background:white; border-radius:10px; box-shadow:0 4px 15px rgba(0,0,0,0.2); display:flex; flex-direction:column; }
+  .chat-box { flex:1; padding:10px; max-height:400px; overflow-y:auto; display:flex; flex-direction:column; gap:8px; }
+  .bot-message, .user-message { padding:8px 10px; border-radius:8px; max-width:90%; }
+  .bot-message { background:#e8f5e9; align-self:flex-start; }
+  .user-message { background:#c8e6c9; align-self:flex-end; text-align:right; }
+  .bot-message img { width:100%; border-radius:8px; margin-top:5px; }
+  .quick-suggestions { display:flex; flex-wrap:wrap; gap:5px; padding:10px; }
+  .suggestion-btn { background:#81c784; border:none; color:white; padding:5px 10px; border-radius:5px; cursor:pointer; transition:0.3s; }
+  .suggestion-btn:hover { background:#4caf50; }
+  .chat-input { display:flex; gap:5px; padding:10px; }
+  .chat-input input { flex:1; padding:5px; border-radius:5px; border:1px solid #ccc; }
+  .chat-input button { background:#2e7d32; color:white; border:none; padding:5px 10px; border-radius:5px; cursor:pointer; }
+  footer { background:#2e7d32; color:white; text-align:center; padding:10px; margin-top:20px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🌾 Farm Assistant Chatbot</h1>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="chatbot.html">Chatbot</a>
+    <a href="weather.html">Weather</a>
+    <a href="stories.html">Stories</a>
+    <a href="issues.html">Issues</a>
+    <a href="advisory.html">advisory</a>
+    <a href="schemes.html">schemes</a>
+    <a href="market.html">market</a>
+    <a href="farmers.html">farmers</a>
+  </nav>
+</header>
+
+<main>
+  <section class="chat-container">
+    <div id="chatBox" class="chat-box">
+      <div class="bot-message">Hello! I’m your Farm Assistant 🤖. How can I help you today?</div>
+    </div>
+
+    <div class="quick-suggestions">
+      <button class="suggestion-btn">Weather</button>
+      <button class="suggestion-btn">Crops</button>
+      <button class="suggestion-btn">Irrigation</button>
+      <button class="suggestion-btn">Schemes</button>
+      <button class="suggestion-btn">Pests/Disease</button>
+    </div>
+
+    <div class="chat-input">
+      <input type="text" id="userInput" placeholder="Ask me about crops, irrigation, weather, schemes...">
+      <button id="sendBtn">Send</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>© 2025 Farmers & Rural Development</p>
+</footer>
+
+<script>
+const chatBox = document.getElementById('chatBox');
+const userInput = document.getElementById('userInput');
+const sendBtn = document.getElementById('sendBtn');
+const suggestionBtns = document.querySelectorAll('.suggestion-btn');
+
+// Memory of conversation
+let conversationHistory = [];
+
+// Predefined responses with optional images
+const responses = [
+  { keywords: ["hello","hi"], reply: "Hello! How can I assist you with farming today?" },
+  { keywords: ["crop","planting","sowing"], 
+    reply: "Different crops have different seasons. For example, wheat is best sown in Nov-Dec in India.", 
+    image: "images/hero-farm.jpg" },
+  { keywords: ["irrigation","water","watering"], 
+    reply: "Water crops early morning or late evening to reduce evaporation.", 
+    image: "images/irrigation.jpg" },
+  { keywords: ["weather","temperature","rain"], 
+    reply: "Check the current weather in the Weather section.", 
+    image: "images/weather.jpg" },
+  { keywords: ["scheme","government","subsidy"], 
+    reply: "Check the Schemes page for government programs and subsidies.", 
+    image: "images/market.jpg" },
+  { keywords: ["disease","pest"], 
+    reply: "Inspect crops regularly. Use proper pesticides and clean fields.", 
+    image: "images/success.jpg" },
+  { keywords: ["thanks","thank you"], reply: "You’re welcome! Happy farming 🌱" },
+  { keywords: ["default"], reply: "Sorry, I didn’t understand. Try asking about crops, irrigation, weather, or schemes." }
+];
+
+// Append message to chat
+function appendMessage(sender, text, img=null){
+  const div = document.createElement('div');
+  div.className = sender==="user" ? "user-message":"bot-message";
+  div.innerHTML = text;
+  if(img){
+    const image = document.createElement('img');
+    image.src = img;
+    image.alt = "Illustration";
+    div.appendChild(image);
+  }
+  chatBox.appendChild(div);
+  chatBox.scrollTop = chatBox.scrollHeight;
+}
+
+// Get bot reply with context memory
+function getBotReply(message){
+  const lower = message.toLowerCase();
+  const lastMsg = conversationHistory.length ? conversationHistory[conversationHistory.length-1].user.toLowerCase() : "";
+
+  // Keyword matching
+  for(const resp of responses){
+    if(resp.keywords.some(k => lower.includes(k))) return resp;
+  }
+
+  // Context-aware
+  if(lastMsg.includes("weather") && lower.includes("today")) 
+    return { reply: "Today is sunny with mild temperatures, perfect for field work!" };
+  if(lastMsg.includes("scheme") && lower.includes("apply")) 
+    return { reply: "You can apply for government schemes online via official portals or local offices." };
+
+  return responses.find(r=>r.keywords.includes("default"));
+}
+
+// Send message
+function sendMessage(message){
+  if(!message) return;
+  appendMessage("user", message);
+  const botResp = getBotReply(message);
+  conversationHistory.push({ user: message, bot: botResp.reply });
+  setTimeout(()=> appendMessage("bot", botResp.reply, botResp.image || null), 500);
+  userInput.value = '';
+}
+
+// Event listeners
+sendBtn.addEventListener('click', ()=> sendMessage(userInput.value.trim()));
+userInput.addEventListener('keypress', e=>{ if(e.key==="Enter") sendBtn.click(); });
+suggestionBtns.forEach(btn=> btn.addEventListener('click', ()=> sendMessage(btn.textContent)));
+</script>
+
+</body>
+</html>

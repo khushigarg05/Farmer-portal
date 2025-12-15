@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Success Stories | Farmers & Rural Development</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <h1>🌾 Farmers & Rural Development</h1>
+      <button class="menu-toggle" id="menuToggle">☰</button>
+    </div>
+    <nav id="mainNav">
+      <a href="index.html">Home</a>
+      <a href="farmers.html">Farmers</a>
+      <a href="schemes.html">Schemes</a>
+      <a href="market.html">Market</a>
+      <a href="advisory.html">Advisory</a>
+      <a href="issues.html">Issues</a>
+      <a href="weather.html">Weather</a>
+      <a href="stories.html" class="active">Stories</a>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    <section>
+      <h2>🏆 Farmer Success Stories</h2>
+      <p>Read and share real stories of progress and innovation by farmers.</p>
+
+      <!-- Story Submission Form -->
+      <div class="card">
+        <h3>Share Your Story</h3>
+        <input type="text" id="farmerName" placeholder="Your Name" />
+        <input type="text" id="storyTitle" placeholder="Story Title" />
+        <textarea id="storyText" placeholder="Write your story..." rows="5"></textarea>
+        <input type="file" id="storyImage" accept="image/*" />
+        <img id="previewImg" style="display:none; width:100%; margin-top:10px; border-radius:8px;" />
+        <input type="text" id="storyTag" placeholder="Add a tag e.g. Crops, Organic, Technology" />
+        <button type="button" id="saveStory">Submit Story</button>
+
+      </div>
+
+      <!-- Search & Filter -->
+      <div class="filter-section">
+        <input type="text" id="searchStory" placeholder="Search stories by title..." />
+        <select id="sortStory">
+          <option value="newest">Sort by Newest</option>
+          <option value="mostLiked">Sort by Most Liked</option>
+        </select>
+      </div>
+
+      <!-- Story Grid -->
+      <h3>🌱 Community Stories</h3>
+      <div id="storyList" class="story-grid"></div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Farmers & Rural Development | Empowering Rural India</p>
+  </footer>
+
+  <!-- Chatbot -->
+  <div id="chatWidget" class="chat-widget">
+    <div id="chatHeader" class="chat-header">
+      🤖 Farm Assistant
+      <span id="closeChat" class="close-chat">&times;</span>
+    </div>
+    <div id="chatContent" class="chat-content">
+      <div id="chatBoxWidget" class="chat-box">
+        <div class="bot-message">Hello! I’m your Farm Assistant 🤖. How can I help you today?</div>
+      </div>
+      <div class="quick-suggestions">
+        <button class="suggestion-btn">Weather</button>
+        <button class="suggestion-btn">Crops</button>
+        <button class="suggestion-btn">Irrigation</button>
+        <button class="suggestion-btn">Schemes</button>
+        <button class="suggestion-btn">Pests/Disease</button>
+      </div>
+      <div class="chat-input">
+        <input type="text" id="userInputWidget" placeholder="Ask me about crops, irrigation, weather, schemes...">
+        <button id="sendBtnWidget">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Chat Button -->
+  <button id="openChatBtn" class="open-chat-btn">💬 Chat</button>
+
+  <!-- JS -->
+  <script src="stories.js"></script>
+</body>
+</html>

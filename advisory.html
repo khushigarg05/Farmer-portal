@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Crop Advisory System</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="header">
+  <div class="container header-content">
+    <h1 class="site-title">Crop Advisory Decision Support System</h1>
+    <nav class="navigation">
+      <a href="index.html">Home</a>
+      <a href="farmers.html">Farmers</a>
+      <a href="schemes.html">Schemes</a>
+      <a href="market.html">Market</a>
+      <a href="advisory.html" class="active">Advisory</a>
+      <a href="weather.html">Weather</a>
+      <a href="chatbot.html">Chatbot</a>
+      <a href="stories.html">stories</a>
+      <a href="issues.html">issues</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container dashboard">
+
+  <!-- INPUT PANEL -->
+  <section class="card">
+    <h2>Input Agricultural Parameters</h2>
+    <p class="form-description">
+      Enter basic land and climate parameters to receive crop recommendations.
+    </p>
+
+    <form id="advisoryForm" class="form-grid-3">
+
+      <div>
+        <label>Season</label>
+        <select id="season" required>
+          <option value="">Select</option>
+          <option value="summer">Summer</option>
+          <option value="monsoon">Monsoon</option>
+          <option value="winter">Winter</option>
+        </select>
+      </div>
+
+      <div>
+        <label>Soil Type</label>
+        <select id="soil" required>
+          <option value="">Select</option>
+          <option value="clay">Clay</option>
+          <option value="sandy">Sandy</option>
+          <option value="loamy">Loamy</option>
+          <option value="black">Black</option>
+        </select>
+      </div>
+
+      <div>
+        <label>Expected Rainfall</label>
+        <select id="rainfall" required>
+          <option value="">Select</option>
+          <option value="low">Low</option>
+          <option value="medium">Medium</option>
+          <option value="high">High</option>
+        </select>
+      </div>
+
+      <button type="submit" class="primary-btn full-width">
+        Generate Advisory
+      </button>
+
+    </form>
+
+    <p id="errorMessage" class="error-text"></p>
+  </section>
+
+  <!-- OUTPUT PANEL -->
+  <section class="card" id="resultSection" style="display:none;">
+    <h2>Crop Recommendation Report</h2>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Crop</th>
+          <th>Suitability</th>
+          <th>Water Need</th>
+          <th>Duration</th>
+          <th>Irrigation Advice</th>
+        </tr>
+      </thead>
+      <tbody id="resultTable"></tbody>
+    </table>
+
+    <div class="alert-box" id="riskAlert"></div>
+
+    <p class="disclaimer">
+      * Recommendations are based on general agricultural guidelines and are intended
+      for educational purposes only.
+    </p>
+  </section>
+
+</main>
+
+<footer class="footer">
+  © 2025 Farmers and Rural Development Portal | Mini Project – BCS554
+</footer>
+
+<script src="advisory.js"></script>
+</body>
+</html>

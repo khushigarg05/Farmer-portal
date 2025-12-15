@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Farmers & Rural Development Portal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Roboto', sans-serif;
+      background: #f5f7fa;
+    }
+
+    /* HEADER */
+    header {
+      background: #2e7d32;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      position: relative;
+    }
+
+    nav {
+      margin-top: 10px;
+    }
+
+    nav a {
+      color: white;
+      margin: 0 10px;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 500;
+    }
+
+    nav a.active {
+      text-decoration: underline;
+      font-weight: 700;
+    }
+
+    /* Language Selector */
+    .language-select {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      padding: 5px 10px;
+      font-size: 14px;
+      border-radius: 5px;
+      border: none;
+    }
+
+    /* HERO */
+    .hero {
+      text-align: center;
+      padding: 60px 20px;
+      background: linear-gradient(to right, #81c784, #66bb6a);
+      color: #1b1b1b;
+    }
+
+    .hero h2 {
+      font-size: 32px;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      font-size: 18px;
+      max-width: 700px;
+      margin: auto;
+    }
+
+    /* FEATURES */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 25px;
+      padding: 40px 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+    }
+
+    .card h3 {
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      font-size: 16px;
+      color: #555;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 15px;
+      background: #2e7d32;
+      color: white;
+    }
+
+    /* AUDIO BUTTON */
+    .audio-btn {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      width: 70px;
+      height: 70px;
+      background: #ff9800;
+      color: white;
+      font-size: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+      z-index: 1000;
+    }
+
+    .audio-btn:hover {
+      background: #f57c00;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🌾 Farmers & Rural Development Portal</h1>
+
+  <!-- Language Selector -->
+  <select class="language-select" id="languageSelect">
+    <option value="en" selected>English</option>
+    <option value="hi">Hindi</option>
+    <option value="mr">Marathi</option>
+    <option value="ta">Tamil</option>
+  </select>
+
+  <nav>
+    <a href="index.html" class="active">Home</a>
+    <a href="farmers.html">Farmers</a>
+    <a href="schemes.html">Schemes</a>
+    <a href="weather.html">Weather</a>
+    <a href="market.html">Market</a>
+    <a href="issues.html">Problems</a>
+    <a href="stories.html">Stories</a>
+    <a href="chatbot.html">Chatbot</a>
+    <a href="advisory.html">Advisory</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h2 id="heroTitle">Empowering Farmers Through Digital Technology</h2>
+  <p id="heroText">
+    This portal helps farmers get information about weather, government schemes,
+    market prices, and farming assistance in a simple way.
+  </p>
+</section>
+
+<section class="features">
+  <div class="card" onclick="location.href='farmers.html'">
+    <h3>👨‍🌾 Farmers</h3>
+    <p>Add and view farmer details</p>
+  </div>
+
+  <div class="card" onclick="location.href='schemes.html'">
+    <h3>📜 Schemes</h3>
+    <p>Know government benefits</p>
+  </div>
+
+  <div class="card" onclick="location.href='weather.html'">
+    <h3>🌦 Weather</h3>
+    <p>Check rainfall and temperature</p>
+  </div>
+
+  <div class="card" onclick="location.href='market.html'">
+    <h3>💰 Market</h3>
+    <p>See crop prices and trends</p>
+  </div>
+
+  <div class="card" onclick="location.href='issues.html'">
+    <h3>🛠 Problems</h3>
+    <p>Report issues in your area</p>
+  </div>
+
+  <div class="card" onclick="location.href='stories.html'">
+    <h3>🏆 Stories</h3>
+    <p>Read farmer success stories</p>
+  </div>
+
+  <div class="card" onclick="location.href='chatbot.html'">
+    <h3>🤖 Chatbot</h3>
+    <p>Ask farming questions easily</p>
+  </div>
+</section>
+
+<footer>
+  © 2025 Farmers & Rural Development Portal | Mini Project
+</footer>
+
+<!-- AUDIO HELP BUTTON -->
+<div class="audio-btn" onclick="playAudioHelp()">🔊</div>
+
+<script>
+const languageSelect = document.getElementById('languageSelect');
+
+const translations = {
+  en: {
+    heroTitle: "Empowering Farmers Through Digital Technology",
+    heroText: "This portal helps farmers get information about weather, government schemes, market prices, and farming assistance in a simple way."
+  },
+  hi: {
+    heroTitle: "किसानों को डिजिटल तकनीक के माध्यम से सशक्त बनाना",
+    heroText: "यह पोर्टल किसानों को मौसम, सरकारी योजनाओं, बाजार की कीमतों और कृषि सहायता की जानकारी सरल तरीके से देता है।"
+  },
+  mr: {
+    heroTitle: "शेतकऱ्यांना डिजिटल तंत्रज्ञानाद्वारे सशक्त करणे",
+    heroText: "हा पोर्टल शेतकऱ्यांना हवामान, सरकारी योजना, बाजारभाव आणि शेतीसंबंधी मदत सोप्या पद्धतीने देतो."
+  },
+  ta: {
+    heroTitle: "விவசாயிகளை டிஜிட்டல் தொழில்நுட்பத்தின் மூலம் பலப்படுத்துதல்",
+    heroText: "இந்த போர்டல் விவசாயிகளுக்கு வானிலை, அரசு திட்டங்கள், சந்தை விலை மற்றும் வேளாண் உதவிகளை எளிதாக வழங்குகிறது."
+  }
+};
+
+languageSelect.addEventListener('change', () => {
+  const lang = languageSelect.value;
+  document.getElementById('heroTitle').innerText = translations[lang].heroTitle;
+  document.getElementById('heroText').innerText = translations[lang].heroText;
+});
+
+function playAudioHelp() {
+  if (!('speechSynthesis' in window)) {
+    alert("Audio help not supported in this browser");
+    return;
+  }
+
+  const lang = languageSelect.value;
+  const msg = new SpeechSynthesisUtterance(translations[lang].heroText);
+  
+  switch(lang) {
+    case 'hi': msg.lang = 'hi-IN'; break;
+    case 'mr': msg.lang = 'mr-IN'; break;
+    case 'ta': msg.lang = 'ta-IN'; break;
+    default: msg.lang = 'en-IN'; break;
+  }
+
+  msg.rate = 0.85;
+  msg.pitch = 1;
+
+  speechSynthesis.cancel();
+  speechSynthesis.speak(msg);
+}
+
+// Activate speech for Chrome first click
+document.body.addEventListener('click', function enableSpeech() {
+  speechSynthesis.resume();
+  document.body.removeEventListener('click', enableSpeech);
+});
+</script>
+
+</body>
+</html>

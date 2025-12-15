@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Weather Information</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="header">
+  <div class="container header-content">
+    <h1 class="site-title">Weather Information Module</h1>
+    <nav class="navigation">
+      <a href="index.html">Home</a>
+      <a href="farmers.html">Farmers</a>
+      <a href="schemes.html">Schemes</a>
+      <a href="market.html">Market</a>
+      <a href="advisory.html">Advisory</a>
+      <a href="weather.html" class="active">Weather</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container dashboard">
+
+  <!-- SEARCH -->
+  <section class="card">
+    <h2>Check Weather Conditions</h2>
+    <p class="form-description">
+      Enter your city or district name to get real-time weather information
+      useful for agricultural planning.
+    </p>
+
+    <div class="form-grid">
+      <input type="text" id="cityInput" placeholder="Enter City / District">
+      <button onclick="getWeather()" class="primary-btn">Get Weather</button>
+    </div>
+
+    <p id="errorMessage" class="error-message"></p>
+  </section>
+
+  <!-- WEATHER RESULT -->
+  <section class="card weather-card" id="weatherCard" style="display:none;">
+    <h2>Weather Details</h2>
+
+    <div class="weather-grid">
+      <div>
+        <strong>Location:</strong>
+        <p id="location"></p>
+      </div>
+      <div>
+        <strong>Temperature:</strong>
+        <p id="temperature"></p>
+      </div>
+      <div>
+        <strong>Humidity:</strong>
+        <p id="humidity"></p>
+      </div>
+      <div>
+        <strong>Wind Speed:</strong>
+        <p id="wind"></p>
+      </div>
+      <div>
+        <strong>Weather Condition:</strong>
+        <p id="condition"></p>
+      </div>
+      <div>
+        <strong>Rainfall Advisory:</strong>
+        <p id="advisory"></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  © 2025 Farmers and Rural Development Portal | Mini Project – BCS554
+</footer>
+
+<script src="weather.js"></script>
+</body>
+</html>

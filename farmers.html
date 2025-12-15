@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Farmer Management Module</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="header">
+  <div class="container header-content">
+    <h1 class="site-title">Farmer Management Module</h1>
+    <nav class="navigation">
+      <a href="index.html">Home</a>
+      <a href="farmers.html" class="active">Farmers</a>
+      <a href="schemes.html">Schemes</a>
+      <a href="market.html">Market</a>
+      <a href="advisory.html">Advisory</a>
+      <a href="weather.html">Weather</a>
+      <a href="stories.html">Stories</a>
+      <a href="issues.html">Issues</a>
+      <a href="chatbot.html">Chatbot</a>
+      <a href="language.html">Language</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container dashboard">
+
+  <!-- SUMMARY CARDS -->
+  <section class="summary-grid">
+    <div class="summary-card">
+      <h3>Total Farmers</h3>
+      <p id="totalFarmers">0</p>
+    </div>
+    <div class="summary-card">
+      <h3>Unique Crops</h3>
+      <p id="uniqueCrops">0</p>
+    </div>
+    <div class="summary-card">
+      <h3>Module Type</h3>
+      <p>Frontend Demo</p>
+    </div>
+  </section>
+
+  <!-- FORM -->
+  <section class="card">
+    <h2>Add Farmer Details</h2>
+
+    <form id="farmerForm" class="form-grid">
+      <input type="text" id="name" placeholder="Farmer Name" required>
+      <input type="text" id="village" placeholder="Village Name" required>
+      <input type="text" id="crop" placeholder="Primary Crop" required>
+      <button type="submit" class="primary-btn">Add Farmer</button>
+    </form>
+
+    <p id="statusMessage" class="status-message"></p>
+  </section>
+
+  <!-- SEARCH & FILTER -->
+  <section class="card">
+    <h2>Search & Filter</h2>
+    <div class="filter-grid">
+      <input type="text" id="searchInput" placeholder="Search by name or village">
+      <input type="text" id="cropFilter" placeholder="Filter by crop">
+    </div>
+  </section>
+
+  <!-- TABLE -->
+  <section class="card">
+    <h2>Registered Farmers</h2>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Village</th>
+          <th>Crop</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="farmerTable"></tbody>
+    </table>
+  </section>
+
+</main>
+
+<footer class="footer">
+  © 2025 Farmers and Rural Development Portal | Mini Project – BCS554
+</footer>
+
+<script src="farmers.js"></script>
+</body>
+</html>

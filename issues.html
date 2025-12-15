@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Rural Grievance Management System</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="header">
+  <div class="container header-content">
+    <h1 class="site-title">Rural Grievance Management System</h1>
+    <nav class="navigation">
+      <a href="index.html">Home</a>
+      <a href="farmers.html">Farmers</a>
+      <a href="schemes.html">Schemes</a>
+      <a href="market.html">Market</a>
+      <a href="advisory.html">Advisory</a>
+      <a href="issues.html" class="active">Issues</a>
+      <a href="weather.html">Weather</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container dashboard">
+
+  <!-- ISSUE SUBMISSION -->
+   <section class="card">
+  <h2>How to Submit a Rural Issue</h2>
+  <p>Watch this short tutorial to learn how to report an issue.</p>
+
+  <video width="100%" height="auto" controls>
+    <source src="issues.mp4.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+</section>
+  <section class="card">
+    <h2>Submit Rural Issue</h2>
+    <p class="form-description">
+      This module enables farmers to report rural problems related to agriculture,
+      infrastructure, and public services.
+    </p>
+
+    <form id="issueForm" class="form-grid-3">
+
+      <div>
+        <label>Farmer Name</label>
+        <input type="text" id="farmerName" required>
+      </div>
+
+      <div>
+        <label>Village</label>
+        <input type="text" id="village" required>
+      </div>
+
+      <div>
+        <label>Issue Category</label>
+        <select id="category" required>
+          <option value="">Select</option>
+          <option value="Water">Water Supply</option>
+          <option value="Electricity">Electricity</option>
+          <option value="Agriculture">Agriculture</option>
+          <option value="Infrastructure">Infrastructure</option>
+          <option value="Others">Others</option>
+        </select>
+      </div>
+
+      <div>
+        <label>Priority Level</label>
+        <select id="priority" required>
+          <option value="">Select</option>
+          <option value="Low">Low</option>
+          <option value="Medium">Medium</option>
+          <option value="High">High</option>
+        </select>
+      </div>
+
+      <div class="full-width">
+        <label>Issue Description</label>
+        <textarea id="description" rows="4" required></textarea>
+      </div>
+
+      <button type="submit" class="primary-btn full-width">
+        Submit Grievance
+      </button>
+
+    </form>
+
+    <p id="errorMessage" class="error-text"></p>
+  </section>
+
+  <!-- ISSUE DASHBOARD -->
+  <section class="card">
+    <h2>Reported Issues Dashboard</h2>
+
+    <input type="text" id="searchInput" placeholder="Search by village, category, or priority" class="search-box">
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Farmer</th>
+          <th>Village</th>
+          <th>Category</th>
+          <th>Priority</th>
+          <th>Status</th>
+          <th>Date</th>
+        </tr>
+      </thead>
+      <tbody id="issueTable"></tbody>
+    </table>
+
+    <p class="disclaimer">
+      * Data shown is temporary and stored only for demonstration purposes.
+    </p>
+  </section>
+
+</main>
+
+<footer class="footer">
+  © 2025 Farmers and Rural Development Portal | Mini Project – BCS554
+</footer>
+
+<script src="issues.js"></script>
+</body>
+</html>
